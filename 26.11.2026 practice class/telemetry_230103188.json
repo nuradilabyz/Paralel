@@ -1,0 +1,299 @@
+{
+  "params": {
+    "N_T1": 4937984,
+    "BINS_T1": 59,
+    "ITERS_T2": 38050000,
+    "PAD_STRIDE": 32,
+    "ROWS_T3": 12592,
+    "SKEW_MOD": 39,
+    "GRID_H": 384,
+    "GRID_W": 608,
+    "OMEGA_SOR": 1.825
+  },
+  "host": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "python": "3.13.7",
+    "numpy": "2.5.5",
+    "numba": "0.68.1",
+    "numba_pool_threads": 8
+  },
+  "task1": {
+    "race_threads": 8,
+    "race_runs": [
+      {
+        "run": 1,
+        "lost_counts": 3201355,
+        "max_bin_count_discrepancy": 54687,
+        "max_weight_sum_discrepancy": 76803.98480048862
+      },
+      {
+        "run": 2,
+        "lost_counts": 3035664,
+        "max_bin_count_discrepancy": 52250,
+        "max_weight_sum_discrepancy": 71774.83625015614
+      },
+      {
+        "run": 3,
+        "lost_counts": 3074305,
+        "max_bin_count_discrepancy": 52660,
+        "max_weight_sum_discrepancy": 78602.22879966727
+      },
+      {
+        "run": 4,
+        "lost_counts": 2016850,
+        "max_bin_count_discrepancy": 35582,
+        "max_weight_sum_discrepancy": 49983.54714457671
+      },
+      {
+        "run": 5,
+        "lost_counts": 467282,
+        "max_bin_count_discrepancy": 8640,
+        "max_weight_sum_discrepancy": 19562.622014781882
+      },
+      {
+        "run": 6,
+        "lost_counts": 1674979,
+        "max_bin_count_discrepancy": 36038,
+        "max_weight_sum_discrepancy": 41014.6063783407
+      },
+      {
+        "run": 7,
+        "lost_counts": 1422049,
+        "max_bin_count_discrepancy": 24903,
+        "max_weight_sum_discrepancy": 38458.937326196145
+      },
+      {
+        "run": 8,
+        "lost_counts": 1841206,
+        "max_bin_count_discrepancy": 32089,
+        "max_weight_sum_discrepancy": 50824.73413186761
+      },
+      {
+        "run": 9,
+        "lost_counts": 1698730,
+        "max_bin_count_discrepancy": 32174,
+        "max_weight_sum_discrepancy": 42811.47259643763
+      },
+      {
+        "run": 10,
+        "lost_counts": 1045834,
+        "max_bin_count_discrepancy": 18460,
+        "max_weight_sum_discrepancy": 31677.59842944311
+      }
+    ],
+    "total_lost_10_runs": 19478254,
+    "safe_bit_identical_threads": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "safe_vs_float_ref_max_abs": 5.3783878684043884e-08
+  },
+  "task2": {
+    "rows": [
+      {
+        "threads": 1,
+        "unpadded_s": 0.038647291949018836,
+        "padded_s": 0.03717683407012373,
+        "padded_speedup": 1.0395530688848194
+      },
+      {
+        "threads": 2,
+        "unpadded_s": 0.03873874992132187,
+        "padded_s": 0.03927570802625269,
+        "padded_speedup": 0.9863284933126628
+      },
+      {
+        "threads": 4,
+        "unpadded_s": 0.042796208057552576,
+        "padded_s": 0.04723204206675291,
+        "padded_speedup": 0.9060842213230759
+      },
+      {
+        "threads": 8,
+        "unpadded_s": 0.06228175002615899,
+        "padded_s": 0.05597091605886817,
+        "padded_speedup": 1.1127520221511706
+      }
+    ],
+    "speedup_at_max_threads": 1.1127520221511706,
+    "control_store_in_memory_rows": [
+      {
+        "threads": 1,
+        "unpadded_s": 0.11213945795316249,
+        "padded_s": 0.09426108398474753,
+        "padded_speedup": 1.189668665080362
+      },
+      {
+        "threads": 2,
+        "unpadded_s": 0.09777545800898224,
+        "padded_s": 0.09332533401902765,
+        "padded_speedup": 1.047683986740913
+      },
+      {
+        "threads": 4,
+        "unpadded_s": 0.12998395902104676,
+        "padded_s": 0.09597241703886539,
+        "padded_speedup": 1.354388719504771
+      },
+      {
+        "threads": 8,
+        "unpadded_s": 0.1908218340249732,
+        "padded_s": 0.15041624999139458,
+        "padded_speedup": 1.2686251255159617
+      }
+    ],
+    "control_speedup_at_max_threads": 1.2686251255159617,
+    "pad_bytes": 256
+  },
+  "task3": {
+    "chunk": 16,
+    "total_ops": 6644132,
+    "work_units_min": 40,
+    "work_units_max": 1484,
+    "rows": [
+      {
+        "threads": 1,
+        "static_s": 0.03440470900386572,
+        "balanced_s": 0.03458325006067753,
+        "static_LIR": 1.0,
+        "balanced_LIR": 1.0,
+        "static_active": 1,
+        "balanced_active": 1,
+        "max_abs_diff": 0.0,
+        "static_ops": [
+          6644132
+        ],
+        "balanced_ops": [
+          6644132
+        ]
+      },
+      {
+        "threads": 2,
+        "static_s": 0.019010874908417463,
+        "balanced_s": 0.0194483749801293,
+        "static_LIR": 1.0003962175077556,
+        "balanced_LIR": 1.0021346839739596,
+        "static_active": 2,
+        "balanced_active": 2,
+        "max_abs_diff": 0.0,
+        "static_ops": [
+          3321408,
+          3322724
+        ],
+        "balanced_ops": [
+          3325608,
+          3318524
+        ]
+      },
+      {
+        "threads": 4,
+        "static_s": 0.009423083974979818,
+        "balanced_s": 0.009537040954455733,
+        "static_LIR": 1.0037062297343828,
+        "balanced_LIR": 1.004312828323946,
+        "static_active": 4,
+        "balanced_active": 4,
+        "max_abs_diff": 0.0,
+        "static_ops": [
+          1662840,
+          1658568,
+          1664435,
+          1658289
+        ],
+        "balanced_ops": [
+          1662899,
+          1662703,
+          1655758,
+          1662772
+        ]
+      },
+      {
+        "threads": 8,
+        "static_s": 0.009480290929786861,
+        "balanced_s": 0.010969249997287989,
+        "static_LIR": 1.0060873662084129,
+        "balanced_LIR": 1.0086102554810654,
+        "static_active": 8,
+        "balanced_active": 8,
+        "max_abs_diff": 0.0,
+        "static_ops": [
+          830021,
+          832819,
+          830230,
+          828338,
+          831862,
+          832573,
+          827780,
+          830509
+        ],
+        "balanced_ops": [
+          834978,
+          827912,
+          834856,
+          827850,
+          834856,
+          827916,
+          827911,
+          827853
+        ]
+      }
+    ]
+  },
+  "task4": {
+    "sweeps": 600,
+    "rows": [
+      {
+        "threads": 1,
+        "seconds": 0.17409016704186797,
+        "speedup": 1.0,
+        "efficiency": 1.0,
+        "max_abs_diff_vs_1thr": 0.0
+      },
+      {
+        "threads": 2,
+        "seconds": 0.10547416599001735,
+        "speedup": 1.6505479366231235,
+        "efficiency": 0.8252739683115617,
+        "max_abs_diff_vs_1thr": 0.0
+      },
+      {
+        "threads": 4,
+        "seconds": 0.07822287501767278,
+        "speedup": 2.22556594861204,
+        "efficiency": 0.55639148715301,
+        "max_abs_diff_vs_1thr": 0.0
+      },
+      {
+        "threads": 8,
+        "seconds": 0.10543987504206598,
+        "speedup": 1.6510847245637714,
+        "efficiency": 0.20638559057047143,
+        "max_abs_diff_vs_1thr": 0.0
+      }
+    ],
+    "residual_first": 116.27164793287743,
+    "residual_last": 0.050031966328887734,
+    "residual_every_50": [
+      0.6765097362554435,
+      0.3242203304105047,
+      0.21262548538486215,
+      0.15780483159097258,
+      0.12521039086423258,
+      0.10361849825334701,
+      0.08825084776441372,
+      0.07677177934790791,
+      0.06785939348520742,
+      0.06073715949341363,
+      0.05490705989183908,
+      0.050031966328887734
+    ]
+  },
+  "diagnosis": {
+    "T1": "Even if every hist[b] += 1 were made atomic, the w_sums result would still be non-deterministic because IEEE-754 floating-point addition is not associative: (a + b) + c is rounded after every step, so it can differ from a + (b + c) in the last bits. With OpenMP the order in which threads reach a bin, and the way prange splits the index range across 1, 2, 4 or 8 workers, changes from run to run, so each bin sums the same weights in a different order and picks up different rounding errors. Thread-private buffers remove the lost updates, but per-thread float partials would still change with the thread count, because the grouping of partial sums changes. My safe_hist_omp therefore accumulates weights as exact int64 fixed-point ticks (2^32 per unit) in the private rows and merges rows 0..max_threads-1 in a fixed order; integer addition is associative, so the output is bit-identical for 1, 2, 4 and 8 threads.",
+    "T2": "In unpadded_state_omp the eight int64 slots state[0..7] occupy 64 contiguous bytes, i.e. one cache line. Under the MESI protocol a core must own a line in the Modified/Exclusive state before it can store to it, so every store by one thread sends an invalidation to the other cores and their copies drop to Invalid; their next store has to fetch the line back (a coherence miss) and invalidate everyone else. The threads never touch the same element, yet the line ping-pongs between L1 caches on every iteration, so wall-clock time grows with the thread count instead of staying flat. padded_state_omp keeps each worker's slot padded_state[tid, 0] 256 bytes apart (PAD_STRIDE=32 int64), so each line stays Modified in one core's L1 and the stores are local hits; the result is bit-identical and only the coherence traffic is removed. Caveat: LLVM may promote state[tid] to a register for the whole loop, which hides the effect in the given baseline, so the *_mem_omp control pair forces a real store every iteration to expose the pure padding effect.",
+    "T3": "Each row costs 40 + ((r*7919 + ID) % SKEW_MOD)^2 inner steps, so row costs vary by about 30x. Numba's prange splits the rows statically into one contiguous block per thread with no knowledge of cost, so a block that holds more expensive rows becomes a straggler and all other threads idle at the implicit barrier (the r*7919 hash spreads costs fairly evenly, which is why the measured static op imbalance is modest, but nothing in the static schedule guarantees it). balanced_skew_omp uses a deterministic cost-aware chunk schedule instead: rows are stride-interleaved into chunks of 16 (row r goes to chunk r % n_chunks), then chunks are dealt heaviest-first to the worker with the least accumulated work (LPT list scheduling). That is what a shared chunk cursor achieves on equal-speed cores, but it is reproducible and needs no atomics, which Numba lacks on CPU. One prange iteration per worker drains its own queue, per-thread op counters are padded to 64 bytes, scores match the static kernel exactly, and the op-count imbalance stays far below the 1.15x gate. On the M2 the remaining wall-clock gap comes from the 4 slower efficiency cores, not from uneven work."
+  }
+}

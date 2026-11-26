@@ -1,0 +1,73 @@
+Backend: omp | Logical Cores: 8 | Student: 230103188
+Thread sweep: [1, 2, 4, 8] | Numba pool size: 8
+Params: {"N_T1": 4937984, "BINS_T1": 59, "ITERS_T2": 38050000, "PAD_STRIDE": 32, "ROWS_T3": 12592, "SKEW_MOD": 39, "GRID_H": 384, "GRID_W": 608, "OMEGA_SOR": 1.825}
+
+==============================================================================
+TASK 1: Race-condition forensics & thread-private histogram reduction
+==============================================================================
+  buggy run  1 @ 8 thr: lost= 3201355 | max |Δcount|=  54687 | max |Δw|=  76803.984800
+  buggy run  2 @ 8 thr: lost= 3035664 | max |Δcount|=  52250 | max |Δw|=  71774.836250
+  buggy run  3 @ 8 thr: lost= 3074305 | max |Δcount|=  52660 | max |Δw|=  78602.228800
+  buggy run  4 @ 8 thr: lost= 2016850 | max |Δcount|=  35582 | max |Δw|=  49983.547145
+  buggy run  5 @ 8 thr: lost=  467282 | max |Δcount|=   8640 | max |Δw|=  19562.622015
+  buggy run  6 @ 8 thr: lost= 1674979 | max |Δcount|=  36038 | max |Δw|=  41014.606378
+  buggy run  7 @ 8 thr: lost= 1422049 | max |Δcount|=  24903 | max |Δw|=  38458.937326
+  buggy run  8 @ 8 thr: lost= 1841206 | max |Δcount|=  32089 | max |Δw|=  50824.734132
+  buggy run  9 @ 8 thr: lost= 1698730 | max |Δcount|=  32174 | max |Δw|=  42811.472596
+  buggy run 10 @ 8 thr: lost= 1045834 | max |Δcount|=  18460 | max |Δw|=  31677.598429
+  TOTAL lost counts over 10 runs: 19478254 (avg 1947825.4 per run = 39.446% of N_T1)
+  safe_hist_omp @ 1 thr:    25.97 ms | active workers=1/1 | worker_hits=[4937984]
+  safe_hist_omp @ 2 thr:    14.62 ms | active workers=2/2 | worker_hits=[2468992, 2468992]
+  safe_hist_omp @ 4 thr:     9.21 ms | active workers=4/4 | worker_hits=[1234496, 1234496, 1234496, 1234496]
+  safe_hist_omp @ 8 thr:    10.07 ms | active workers=8/8 | worker_hits=[617248, 617248, 617248, 617248, 617248, 617248, 617248, 617248]
+  Bit-identical hist & w_sums across [1, 2, 4, 8]: OK
+  max |w_sums(safe) - w_sums(1-thread float ref)| = 5.378e-08  (fixed-point rounding only)
+
+==============================================================================
+TASK 2: Cache-line false sharing vs padded thread state
+==============================================================================
+  1 thr: unpadded   0.039 s | padded   0.037 s | padded speedup x 1.04 | equal=OK
+  2 thr: unpadded   0.039 s | padded   0.039 s | padded speedup x 0.99 | equal=OK
+  4 thr: unpadded   0.043 s | padded   0.047 s | padded speedup x 0.91 | equal=OK
+  8 thr: unpadded   0.062 s | padded   0.056 s | padded speedup x 1.11 | equal=OK
+  Throughput scaling (each thread does ITERS_T2 steps; ideal time stays flat):
+    1 thr: unpadded aggregate speedup  1.00 | padded aggregate speedup  1.00 (ideal 1)
+    2 thr: unpadded aggregate speedup  2.00 | padded aggregate speedup  1.89 (ideal 2)
+    4 thr: unpadded aggregate speedup  3.61 | padded aggregate speedup  3.15 (ideal 4)
+    8 thr: unpadded aggregate speedup  4.96 | padded aggregate speedup  5.31 (ideal 8)
+  Padded vs unpadded speedup at 8 threads: x1.11
+  Control (store forced to memory every iteration):
+    1 thr: unpadded   0.112 s | padded   0.094 s | padded speedup x 1.19 | equal=OK
+    2 thr: unpadded   0.098 s | padded   0.093 s | padded speedup x 1.05 | equal=OK
+    4 thr: unpadded   0.130 s | padded   0.096 s | padded speedup x 1.35 | equal=OK
+    8 thr: unpadded   0.191 s | padded   0.150 s | padded speedup x 1.27 | equal=OK
+  Control padded vs unpadded speedup at 8 threads: x1.27
+
+==============================================================================
+TASK 3: Workload skew, static stragglers and a balanced scheduler
+==============================================================================
+  1 thr: static     34.4 ms LIR  1.000x (1 active) | balanced     34.6 ms LIR  1.000x (1 active) | max|Δ|=0.0e+00
+  2 thr: static     19.0 ms LIR  1.000x (2 active) | balanced     19.4 ms LIR  1.002x (2 active) | max|Δ|=0.0e+00
+  4 thr: static      9.4 ms LIR  1.004x (4 active) | balanced      9.5 ms LIR  1.004x (4 active) | max|Δ|=0.0e+00
+  8 thr: static      9.5 ms LIR  1.006x (8 active) | balanced     11.0 ms LIR  1.009x (8 active) | max|Δ|=0.0e+00
+  static ops/thread   @ 8: [830021, 832819, 830230, 828338, 831862, 832573, 827780, 830509]
+  balanced ops/thread @ 8: [834978, 827912, 834856, 827850, 834856, 827916, 827911, 827853]
+  Gate: balanced LIR 1.0086x < 1.15x  -> PASS
+
+==============================================================================
+TASK 4: Parallel Red-Black SOR solver (600 sweeps)
+==============================================================================
+  1 thr:   0.174 s | speedup x 1.00 | eff 100.0% | max|ΔU| vs 1 thr = 0.0e+00
+  2 thr:   0.105 s | speedup x 1.65 | eff  82.5% | max|ΔU| vs 1 thr = 0.0e+00
+  4 thr:   0.078 s | speedup x 2.23 | eff  55.6% | max|ΔU| vs 1 thr = 0.0e+00
+  8 thr:   0.105 s | speedup x 1.65 | eff  20.6% | max|ΔU| vs 1 thr = 0.0e+00
+  Residual (max |Δ| per Red-Black iteration): sweep 1 = 1.1627e+02, sweep 100 = 3.2422e-01, sweep 300 = 1.0362e-01, sweep 600 = 5.0032e-02
+=== OPENMP PYTHON LAB VERIFICATION BUNDLE ===
+{
+  "instructor": "Instructor - Sufyan bin Uzayr",
+  "student_name": "Abyz Nuradil",
+  "student_id": 230103188,
+  "omp_layer": "omp",
+  "cpu_cores": 8,
+  "verification_digest": "CBF1559CDDF3213BCD0D"
+}
