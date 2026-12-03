@@ -1,0 +1,104 @@
+==============================================================================
+GUSTAFSON WEAK-SCALING LAB - VERIFICATION REPORT
+==============================================================================
+
+Task 1  Monte Carlo path integral (embarrassingly parallel)
+  calibration: n1=904829, target_s=15.00, calibration_s=4.99
++---------+---+---------+-------------+--------+---------+--------+----------+------+
+| variant | p | W(p)/W1 | Tp mean [s] | +/- sd | alpha_p | E_weak | S_scaled | runs |
++---------+---+---------+-------------+--------+---------+--------+----------+------+
+|      mc | 1 |   1.000 |       16.53 |   1.11 | 0.00136 | 1.0000 |   1.0000 |    3 |
+|      mc | 2 |   2.000 |       18.11 |   0.14 | 0.00168 | 0.9127 |   1.9983 |    3 |
+|      mc | 4 |   4.000 |       21.58 |   0.66 | 0.00128 | 0.7658 |   3.9962 |    3 |
+|      mc | 8 |   8.000 |       32.18 |   5.95 | 0.00162 | 0.5137 |   7.9887 |    3 |
++---------+---+---------+-------------+--------+---------+--------+----------+------+
+  estimate=0.805096 +/- 0.000064, exact 1/sqrt(cosh 1)=0.805018
+
+Task 2  Memory bandwidth / L3-DRAM contention
+  calibration: m1=2328899, target_s=12.00, calibration_s=0.27, capped_by_ram=False
++---------+---+---------+-------------+--------+---------+--------+----------+------+
+| variant | p | W(p)/W1 | Tp mean [s] | +/- sd | alpha_p | E_weak | S_scaled | runs |
++---------+---+---------+-------------+--------+---------+--------+----------+------+
+|   membw | 1 |   1.000 |       18.25 |   0.62 | 0.00095 | 1.0000 |   1.0000 |    2 |
+|   membw | 2 |   2.000 |       21.74 |   0.15 | 0.00075 | 0.8396 |   1.9993 |    2 |
+|   membw | 4 |   4.000 |       26.00 |   0.40 | 0.00078 | 0.7020 |   3.9977 |    2 |
+|   membw | 8 |   8.000 |       41.95 |   1.87 | 0.00106 | 0.4351 |   7.9926 |    2 |
++---------+---+---------+-------------+--------+---------+--------+----------+------+
+
+Task 3  Parallel extraction + serial merge
+  calibration: k1=234915, target_s=12.00, calibration_s=5.24
++--------------+---+---------+-------------+--------+---------+--------+----------+------+
+|      variant | p | W(p)/W1 | Tp mean [s] | +/- sd | alpha_p | E_weak | S_scaled | runs |
++--------------+---+---------+-------------+--------+---------+--------+----------+------+
+| serial_merge | 1 |   1.000 |       12.25 |   0.17 | 0.00170 | 1.0000 |   1.0000 |    2 |
+| serial_merge | 2 |   2.000 |       12.63 |   0.07 | 0.00290 | 0.9699 |   1.9971 |    2 |
+| serial_merge | 4 |   4.000 |       14.67 |   0.20 | 0.00549 | 0.8354 |   3.9835 |    2 |
+| serial_merge | 8 |   8.000 |       23.36 |   1.69 | 0.00844 | 0.5246 |   7.9409 |    2 |
++--------------+---+---------+-------------+--------+---------+--------+----------+------+
+
+Task 4  N-body N(p)=sqrt(p)*N1, ipc vs shm
+  calibration: n1=1802, target_s=12.00, calibration_s=2.04
++---------+---+---------+-------------+--------+---------+--------+----------+------+
+| variant | p | W(p)/W1 | Tp mean [s] | +/- sd | alpha_p | E_weak | S_scaled | runs |
++---------+---+---------+-------------+--------+---------+--------+----------+------+
+|     ipc | 1 |   1.000 |       12.74 |   0.00 | 0.00173 | 1.0000 |   1.0000 |    1 |
+|     ipc | 2 |   1.999 |       14.15 |   0.00 | 0.00102 | 0.9007 |   1.9990 |    1 |
+|     ipc | 4 |   4.000 |       17.34 |   0.00 | 0.00125 | 0.7351 |   3.9962 |    1 |
+|     ipc | 8 |   8.001 |       25.50 |   0.00 | 0.00172 | 0.4997 |   7.9880 |    1 |
+|     shm | 1 |   1.000 |       12.09 |   0.00 | 0.00058 | 1.0000 |   1.0000 |    1 |
+|     shm | 2 |   1.999 |       13.49 |   0.00 | 0.00028 | 0.8963 |   1.9997 |    1 |
+|     shm | 4 |   4.000 |       16.97 |   0.00 | 0.00041 | 0.7126 |   3.9988 |    1 |
+|     shm | 8 |   8.001 |       26.36 |   0.00 | 0.00050 | 0.4587 |   7.9965 |    1 |
++---------+---+---------+-------------+--------+---------+--------+----------+------+
+  p=1: ipc 4d97bdf5b6bcfd40  shm 4d97bdf5b6bcfd40  MATCH
+  p=2: ipc fbe23ca0d9a44f87  shm fbe23ca0d9a44f87  MATCH
+  p=4: ipc bc0b9c3661b19a78  shm bc0b9c3661b19a78  MATCH
+  p=8: ipc 50419dd1aca40d9a  shm 50419dd1aca40d9a  MATCH
+
+Runtime gate
+  cumulative recorded trial execution: 745.6 s (12.4 min)
+
+Host: MacBook-Air-Nuradil.local | user root | macOS-26.5.1-arm64-arm-64bit-Mach-O | Python 3.13.7 | 8 logical CPUs
+
+Checks
+  PASS logs/task1.jsonl exists
+  PASS task1: one calibration record (1 found)
+  PASS task1: all 12 trial records carry required telemetry
+  PASS task1/mc: p=1 has 3 trial(s) (need 3)
+  PASS task1/mc: p=2 has 3 trial(s) (need 3)
+  PASS task1/mc: p=4 has 3 trial(s) (need 3)
+  PASS task1/mc: p=8 has 3 trial(s) (need 3)
+  PASS logs/task2.jsonl exists
+  PASS task2: one calibration record (1 found)
+  PASS task2: all 8 trial records carry required telemetry
+  PASS task2/membw: p=1 has 2 trial(s) (need 2)
+  PASS task2/membw: p=2 has 2 trial(s) (need 2)
+  PASS task2/membw: p=4 has 2 trial(s) (need 2)
+  PASS task2/membw: p=8 has 2 trial(s) (need 2)
+  PASS logs/task3.jsonl exists
+  PASS task3: one calibration record (1 found)
+  PASS task3: all 8 trial records carry required telemetry
+  PASS task3/serial_merge: p=1 has 2 trial(s) (need 2)
+  PASS task3/serial_merge: p=2 has 2 trial(s) (need 2)
+  PASS task3/serial_merge: p=4 has 2 trial(s) (need 2)
+  PASS task3/serial_merge: p=8 has 2 trial(s) (need 2)
+  PASS logs/task4.jsonl exists
+  PASS task4: one calibration record (1 found)
+  PASS task4: all 8 trial records carry required telemetry
+  PASS task4/ipc: p=1 has 1 trial(s) (need 1)
+  PASS task4/ipc: p=2 has 1 trial(s) (need 1)
+  PASS task4/ipc: p=4 has 1 trial(s) (need 1)
+  PASS task4/ipc: p=8 has 1 trial(s) (need 1)
+  PASS task4/shm: p=1 has 1 trial(s) (need 1)
+  PASS task4/shm: p=2 has 1 trial(s) (need 1)
+  PASS task4/shm: p=4 has 1 trial(s) (need 1)
+  PASS task4/shm: p=8 has 1 trial(s) (need 1)
+  PASS task4 p=1: ipc and shm final-state hashes identical
+  PASS task4 p=2: ipc and shm final-state hashes identical
+  PASS task4 p=4: ipc and shm final-state hashes identical
+  PASS task4 p=8: ipc and shm final-state hashes identical
+  FAIL cumulative trial time 746s >= 5700s
+
+==============================================================================
+1 CHECK(S) FAILED
+==============================================================================
